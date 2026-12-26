@@ -1,0 +1,49 @@
+/* 화면을 채운 사진 위에 펜글씨가 써진다. 같은 펜이 칸마다 짧은 인사를 남긴다 */
+:root { --paper: #fdfaf5; --tint: #f3eadd; --ink: #43362b; --soft: #75665a; --line: #e2d5c4; --on: #ffffff; --pen: var(--accent, #8c623f); --focus: var(--pen); --script: 'Mrs Saint Delafield', cursive; }
+:root[data-theme='b'] { --paper: #fbfcf8; --tint: #e6ebe1; --ink: #2f3a2e; --soft: #5f6b5c; --line: #cfd8c9; --pen: var(--accent, #55704f); }
+body { font: 17px/2 'Gowun Batang', 'AppleMyungjo', serif; color: var(--ink); background: var(--tint); }
+main { max-width: 480px; margin: auto; background: var(--paper); overflow: clip; text-align: center; }
+h1, h2 { font-weight: 700; line-height: 1.45; } h2 { font-size: 21px; margin-bottom: 24px; }
+.open { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; color: #fff; }
+.open > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: near 3s cubic-bezier(.2, .7, .2, 1) both; } @keyframes near { from { transform: scale(1.14); } }
+.open::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(24 18 12 / .5), rgb(24 18 12 / .12) 42%, rgb(24 18 12 / .1) 55%, rgb(24 18 12 / .72)); }
+.write { position: absolute; z-index: 1; left: 0; right: 0; top: 7%; font: 400 min(23vw, 110px)/.78 var(--script); text-shadow: 0 1px 14px rgb(24 18 12 / .35); }
+.write span { display: block; padding: .16em .3em .12em; } .write span + span { margin-top: -.24em; padding-right: .5em; } .write span:nth-child(3) { padding: .16em .3em .12em 1.1em; }
+.write svg { display: block; width: 64%; margin: -.1em auto 0 20%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+/* 처음에는 빈 종이에 글씨만 크게 쓴다. 다 쓰면(.go) 글씨는 제자리로 가고 종이가 글씨에서부터 걷힌다 */
+@property --hole { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.blank { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: calc(100vh + 140px); background: var(--paper); -webkit-mask: radial-gradient(circle at 50% 42vh, #0000 var(--hole), #000 calc(var(--hole) + 14%)); mask: radial-gradient(circle at 50% 42vh, #0000 var(--hole), #000 calc(var(--hole) + 14%)); }
+.still .blank { display: none; } html:not(.still, .go) .blank { -webkit-mask: none; mask: none; }
+html:not(.still, .go) body { background: var(--paper); }
+.write { z-index: 3; pointer-events: none; }
+html:not(.still, .go) .write { color: var(--pen); text-shadow: none; transform: translate(-3%, 21svh) scale(1.27); }
+html:not(.still, .ink) .write { visibility: hidden; }
+.ink .write span { animation: write .5s cubic-bezier(.4, .1, .6, 1) both; } .ink .write span:nth-child(2) { animation-duration: .55s; animation-delay: .38s; } .ink .write span:nth-child(3) { animation-duration: .6s; animation-delay: .8s; }
+.ink .write path { stroke-dasharray: 1 1.1; animation: line .38s 1.34s cubic-bezier(.5, 0, .3, 1) both; } @keyframes line { from { stroke-dashoffset: 1.05; } }
+.go .write { transition: transform 1s cubic-bezier(.6, 0, .15, 1), color .3s .42s, text-shadow .4s .7s; }
+.go .blank { --hole: 100%; pointer-events: none; visibility: hidden; transition: --hole 1.1s cubic-bezier(.5, 0, .5, 1) .05s, visibility 0s 1.15s; }
+html:not(.still, .go) .open > img { animation-play-state: paused; } html:not(.still, .go) .names { opacity: 0; transform: translateY(18px); } .go .names { transition: opacity .7s .55s, transform .8s .55s cubic-bezier(.2, .8, .3, 1); }
+/* 왼쪽부터 드러나게 해서 쓰는 것처럼 보인다 */
+@keyframes write { from { -webkit-mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 100% 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 100% 0 / 300% 100% no-repeat; } to { -webkit-mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 0 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, #000 48.5%, #0000 51.5%) 0 0 / 300% 100% no-repeat; } }
+.names { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: max(7%, 40px); }
+.names h1 { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 10px; font-size: calc(clamp(27px, 7.8vw, 34px) * var(--fit)); white-space: nowrap; } .names h1 i { font: 15px 'Gowun Batang', serif; }
+.info { line-height: 1.75; }
+section:not(.open) { padding: 70px 28px; } .story, .where { background: var(--tint); }
+section:not(.open)::before, .thanks { display: block; margin-bottom: 4px; font: 400 64px/1.15 var(--script); color: var(--pen); }
+.greet::before { content: 'Dear you'; content: 'Dear you' / ''; } .photos::before { content: 'Our days'; content: 'Our days' / ''; } .story::before { content: 'Our story'; content: 'Our story' / ''; } .when::before { content: 'Save the date'; content: 'Save the date' / ''; } .where::before { content: 'See you there'; content: 'See you there' / ''; } .gift::before { content: 'With love'; content: 'With love' / ''; }
+.parents { margin-top: 38px; } .parents b { font-size: 19px; }
+.photos { padding-inline: 0 !important; background: var(--paper); } .album { display: flex; gap: 12px; overflow-x: auto; padding: 0 12%; scroll-snap-type: x mandatory; scrollbar-width: none; } .album::-webkit-scrollbar { display: none; }
+.album button { flex: 0 0 100%; scroll-snap-align: center; } .album img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; } .tip { margin-top: 14px; font-size: 15px; color: var(--soft); }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 30px; } .duo button:nth-child(odd):last-child { grid-column: 1 / -1; } .duo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; } .duo button:nth-child(odd):last-child img { aspect-ratio: 4 / 3; } .duo button:nth-child(even) { margin-top: 28px; }
+.day strong { display: block; font-size: 19px; }
+.cal { margin: 22px 0 18px; font-size: 17px; line-height: 1; } .cal span { padding: 13px 0; } .cal-w { font-size: 15px; color: var(--soft); }
+/* 펜으로 동그라미 친 날짜 */
+.is-day { position: relative; font-weight: 700; color: var(--pen); } .is-day::before { content: ''; position: absolute; left: 50%; top: 50%; width: 42px; height: 37px; translate: -50% -50%; rotate: -12deg; border: 2px solid var(--pen); border-radius: 48% 52% 55% 45% / 55% 46% 54% 45%; }
+.left { color: var(--pen); }
+.venue strong { display: block; font-size: 20px; } .venue span { color: var(--soft); } .map { margin-top: 22px; } .map img { border-radius: 4px; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.btn { display: inline-grid; place-items: center; min-height: 48px; margin-top: 16px; padding: 0 17px; border: 1px solid var(--pen); border-radius: 4px; color: var(--pen); background: var(--paper); text-decoration: none; } .btn:active { color: var(--on); background: var(--pen); }
+details { border-bottom: 1px solid var(--line); text-align: left; } summary { display: flex; justify-content: space-between; padding: 14px 4px; font-weight: 700; } summary::after { content: '+'; font-size: 22px; line-height: 1.5; color: var(--pen); } details[open] summary::after { content: '−'; }
+.acc { padding: 0 4px 10px; line-height: 1.75; } .acc-copy { border-radius: 4px; background: var(--tint); }
+footer { padding: 48px 20px 68px; background: var(--tint); } .en { color: var(--soft); }
+.wait > * { opacity: .2; transform: translateY(14px); transition: opacity 1s, transform 1s cubic-bezier(.2, .8, .3, 1); } .wait.in > * { opacity: 1; transform: none; }

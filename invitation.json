@@ -1,0 +1,65 @@
+{
+  "version": 2,
+  "revision": "my4mdg4s",
+  "form": {
+    "design": "hand",
+    "theme": "b",
+    "accent": "",
+    "useCurtain": true,
+    "groom": {
+      "name": "한 동 엽",
+      "nameEn": "Han Dongyup",
+      "father": "한 영 상",
+      "mother": "정 유 선",
+      "fatherDeceased": false,
+      "motherDeceased": false,
+      "family": "parents",
+      "host": "",
+      "child": ""
+    },
+    "bride": {
+      "name": "정 은 선",
+      "nameEn": "Jeong Eunsun",
+      "father": "정 규 일",
+      "mother": "김 진 옥",
+      "fatherDeceased": false,
+      "motherDeceased": false,
+      "family": "parents",
+      "host": "",
+      "child": ""
+    },
+    "deceasedMark": "flower",
+    "date": "2027-05-16",
+    "time": "14:00",
+    "venue": "THE VERDE G(더 베르G)",
+    "hall": "2층 (단독홀)",
+    "address": "서울 영등포구 국회대로 612 ",
+    "tel": "코레일유통사옥 2층 더 베르G",
+    "mapKakao": "https://map.kakao.com/place/344245328",
+    "mapNaver": "https://naver.me/5u9Am5jA",
+    "greetingTitle": "초대합니다",
+    "greeting": "서로 다른 길을 걷던 두 사람이\n하나의 길을 함께 걷게 되었습니다.\n\n소중한 분들을 모시고\n새로운 시작을 약속하려 합니다.",
+    "storyTitle": "",
+    "story": "",
+    "accounts": {
+      "groom": [
+        {
+          "role": "신랑",
+          "name": "한 동 엽",
+          "bank": "카카오뱅크",
+          "number": "3333025463273"
+        }
+      ],
+      "bride": [
+        {
+          "role": "신부",
+          "name": "정 은 선",
+          "bank": "우리은행",
+          "number": "1002436232788"
+        }
+      ]
+    },
+    "metaTitle": "",
+    "metaDesc": "2027.05.16 PM 2:00, 영등포 THE VERDE G"
+  }
+}
